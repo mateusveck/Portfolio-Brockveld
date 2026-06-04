@@ -33,6 +33,12 @@
     box-shadow: 0 32px 70px rgba(33, 37, 41, 0.14);
 }
 
+body.dark-mode .projetcs-cards:hover,
+body.dark-mode .projetcs-cards:focus-within{
+    border-color: rgba(248, 249, 250, 0.16);
+    box-shadow: 0 32px 70px rgba(0, 0, 0, 0.28);
+}
+
 .project-card-content{
     flex: 1 1 auto;
     min-height: 0;
@@ -62,6 +68,10 @@
     overflow: hidden;
 
     transition: height 0.38s ease, padding 0.38s ease;
+}
+
+body.dark-mode .projetcs-imgs{
+    background: rgba(248, 249, 250, 0.08);
 }
 
 .projetcs-imgs-single{
@@ -113,6 +123,10 @@
     max-width: 92%;
     line-height: 1.6;
     color: rgba(34, 38, 42, 0.68);
+}
+
+body.dark-mode .project-card-info p{
+    color: rgba(248, 249, 250, 0.72);
 }
 
 .project-card-action{

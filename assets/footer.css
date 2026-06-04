@@ -16,6 +16,11 @@
     box-shadow: 0 28px 80px rgba(33, 37, 41, 0.12);
 }
 
+body.dark-mode .footer-panel{
+    border-color: rgba(248, 249, 250, 0.12);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+}
+
 .footer-cta{
     display: flex;
     flex-direction: column;
@@ -77,6 +82,12 @@
     border: 1px solid rgba(34, 38, 42, 0.12);
 }
 
+body.dark-mode .footer-secondary-button{
+    color: var(--background-color);
+    background-color: rgba(248, 249, 250, 0.84);
+    border-color: rgba(248, 249, 250, 0.16);
+}
+
 .footer-secondary-button:hover,
 .footer-secondary-button:focus-visible{
     color: var(--background-color);
@@ -96,8 +107,16 @@
     border-top: 1px solid rgba(34, 38, 42, 0.12);
 }
 
+body.dark-mode .footer-bottom{
+    border-top-color: rgba(248, 249, 250, 0.12);
+}
+
 .footer-copy{
     color: rgba(34, 38, 42, 0.68);
+}
+
+body.dark-mode .footer-copy{
+    color: rgba(248, 249, 250, 0.68);
 }
 
 .footer-links{
@@ -120,6 +139,10 @@
     position: absolute;
     right: -12px;
     color: rgba(34, 38, 42, 0.38);
+}
+
+body.dark-mode .footer-links a:not(:last-child)::after{
+    color: rgba(248, 249, 250, 0.34);
 }
 
 .footer-links a:hover,

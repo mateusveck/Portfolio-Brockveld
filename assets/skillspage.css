@@ -36,6 +36,10 @@
     }
 }
 
+body.dark-mode .skills-stroke span{
+    border-color: rgba(248, 249, 250, 0.16);
+}
+
 .skills-cards{
     display: flex;
     flex-direction: column;
@@ -53,6 +57,7 @@
 
     & img{
         width: 64px;
+        transition: filter 0.3s ease;
     }
 
     & h3 {
@@ -62,6 +67,10 @@
     justify-content: center;
     text-align: center;
 }
+}
+
+body.dark-mode .skills-cards img{
+    filter: brightness(0) invert(1);
 }
 
 #main-card{

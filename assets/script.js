@@ -4,6 +4,53 @@ const mobileMenuOverlay = document.querySelector(".mobile-menu-overlay");
 const mobileMenuLinks = document.querySelectorAll(".mobile-menu a");
 const loaderProgressBar = document.querySelector(".loader-progress-bar");
 const loaderPercent = document.querySelector(".loader-percent");
+const themeToggles = document.querySelectorAll(".theme-toggle");
+const themeStorageKey = "portfolio-theme";
+
+function getStoredTheme() {
+    try {
+        return localStorage.getItem(themeStorageKey);
+    } catch {
+        return null;
+    }
+}
+
+function setStoredTheme(theme) {
+    try {
+        localStorage.setItem(themeStorageKey, theme);
+    } catch {
+        return;
+    }
+}
+
+function applyTheme(theme) {
+    const isDark = theme === "dark";
+
+    document.body.classList.toggle("dark-mode", isDark);
+
+    themeToggles.forEach((button) => {
+        const themeText = button.querySelector(".theme-toggle-text");
+
+        button.setAttribute("aria-pressed", String(isDark));
+        button.setAttribute("aria-label", isDark ? "Ativar light mode" : "Ativar dark mode");
+
+        if (themeText) {
+            themeText.textContent = isDark ? "Light" : "Dark";
+        }
+    });
+}
+
+function getInitialTheme() {
+    const storedTheme = getStoredTheme();
+
+    if (storedTheme === "dark" || storedTheme === "light") {
+        return storedTheme;
+    }
+
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+applyTheme(getInitialTheme());
 
 function easeOutCubic(value) {
     return 1 - Math.pow(1 - value, 3);
@@ -86,6 +133,15 @@ function setupScrollReveal() {
 
 setupScrollReveal();
 startLoadingScreen();
+
+themeToggles.forEach((button) => {
+    button.addEventListener("click", () => {
+        const nextTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
+
+        applyTheme(nextTheme);
+        setStoredTheme(nextTheme);
+    });
+});
 
 function setMenuState(isOpen) {
     document.body.classList.toggle("menu-open", isOpen);
