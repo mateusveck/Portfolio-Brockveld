@@ -1,0 +1,94 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+
+    --font-inter: "Inter", sans-serif;
+
+    /* text var*/
+
+    --h1:700 2.5rem var(--font-inter);
+    --h2:700 2rem "IBM Plex Mono", monospace;
+    --h3:600 1.5rem "IBM Plex Mono", monospace;
+    --span:500 1rem "IBM Plex Mono", monospace;
+    --paragraph:400 0.875rem "IBM Plex Mono", monospace;
+
+    --text-primary-color:#353b41;
+
+    --background-color: #DEE2E6;
+    --surface-primary: #6d767eb4;
+    --surface-secondary: #484f56d2;
+    --dark-accent: #22262a;
+
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+.font-inter {
+  font-family: var(--font-inter);
+}
+
+.text-h1 {
+  font: var(--h1);
+}
+
+.text-h2 {
+  font: var(--h2);
+}
+
+.text-h3 {
+  font: var(--h3);
+}
+
+.text-span {
+  font: var(--span);
+}
+
+.text-paragraph {
+  font: var(--paragraph);
+}
+
+
+/* =========================
+   TEXT COLORS
+========================= */
+
+.text-primary {
+  color: var(--text-primary-color);
+}
+
+
+/* =========================
+   BACKGROUNDS
+========================= */
+
+.bg-main {
+  background-color: var(--background-color);
+}
+
+
+/* =========================
+   BORDERS / STROKE
+========================= */
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+/* No button styles currently in use */
+
+
+/* =========================
+   LAYOUT
+========================= */
+
+.container {
+  width: min(100% - 2rem, 1200px);
+  margin-inline: auto;
+}
