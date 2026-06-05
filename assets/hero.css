@@ -703,6 +703,10 @@ body.dark-mode .hero-marquee{
 }
 
 @media (max-width: 768px){
+  html{
+    overflow-x: hidden;
+  }
+
   header{
     margin-inline: 0;
     padding-inline: 16px;
